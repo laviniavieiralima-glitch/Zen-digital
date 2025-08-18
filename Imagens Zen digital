@@ -1,0 +1,175 @@
+zen-bem-estar/
+│
+├── index.html              ← Tela Inicial
+├── desafios.html           ← Tela de Desafios
+├── monitoramento.html      ← Tela de Monitoramento
+├── progresso.html          ← Tela de Progresso e Ícones
+│
+├── css/
+│   └── style.css           ← Estilos globais
+│
+├── js/
+│   └── main.js             ← Scripts interativos
+│
+└── assets/
+    └── meditando.png       ← Ilustração da mulher meditando
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zen - Bem-estar Digital</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="tela-inicial">
+  <div class="container">
+    <div class="icone-sorriso">😊</div>
+    <h1>Zen</h1>
+    <p>Bem-estar digital</p>
+    <img src="assets/meditando.png" alt="Mulher meditando" class="imagem-meditacao" />
+    <a href="desafios.html" class="botao">Iniciar</a>
+  </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Desafios - Zen</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="tela-desafios">
+  <h2>Desafios</h2>
+  <ul class="lista-desafios">
+    <li><span>🌙</span> Usar o modo noturno</li>
+    <li><span>🚫</span> Sem redes sociais</li>
+    <li><span>📡</span> Desconectar</li>
+  </ul>
+  <a href="monitoramento.html" class="botao">Próximo</a>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monitoramento - Zen</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="tela-monitoramento">
+  <h2>Monitoramento</h2>
+  <div class="uso-hoje">
+    <p>Uso hoje</p>
+    <h3>3h 20min</h3>
+  </div>
+  <div class="grafico">
+    <div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div>
+  </div>
+  <div class="limite-apps">
+    <p>Limite de apps</p>
+    <div class="progresso-circular">45 min</div>
+  </div>
+  <a href="progresso.html" class="botao">Próximo</a>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Progresso - Zen</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="tela-progresso">
+  <div class="icones">
+    <span>😊</span>
+    <span>📈</span>
+    <span>🌙</span>
+    <span>📡</span>
+  </div>
+  <div class="banner">
+    <p>🍃 Cuide do seu bem-estar digital</p>
+  </div>
+  <div class="progresso">
+    <img src="assets/meditando.png" alt="Meditação" />
+    <div class="barra-progresso">
+      <div class="preenchimento" style="width: 75%;"></div>
+    </div>
+    <p>Progresso: 75%</p>
+  </div>
+</body>
+</html>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f5f5fa;
+  color: #333;
+}
+
+.container, .lista-desafios, .grafico, .limite-apps, .progresso {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.botao {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #5c4dff;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+.imagem-meditacao {
+  width: 200px;
+  margin: 20px auto;
+}
+
+.lista-desafios li {
+  background-color: #e0e0ff;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  list-style: none;
+}
+
+.grafico div {
+  display: inline-block;
+  width: 40px;
+  height: 80px;
+  margin: 5px;
+  background-color: #c0bfff;
+  border-radius: 4px;
+}
+
+.progresso-circular {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #dcdcff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.barra-progresso {
+  width: 80%;
+  height: 20px;
+  background-color: #ddd;
+  border-radius: 10px;
+  margin: 10px auto;
+}
+
+.preenchimento {
+  height: 100%;
+  background-color: #5c4dff;
+  border-radius: 10px;
+}
+// Exemplo: animação de progresso
+document.addEventListener("DOMContentLoaded", () => {
+  const barra = document.querySelector(".preenchimento");
+  if (barra) {
+    barra.style.transition = "width 1s ease-in-out";
+  }
+});
